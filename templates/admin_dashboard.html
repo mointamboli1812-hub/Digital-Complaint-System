@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>Admin Panel</h2>
+    <a href="/logout" class="logout-btn">Logout</a>
+  </nav>
+
+  <div class="container">
+    <div class="stats">
+      <div class="card"><h3>{{ total }}</h3><p>Total Complaints</p></div>
+      <div class="card warning"><h3>{{ pending }}</h3><p>Pending</p></div>
+      <div class="card info"><h3>{{ in_progress }}</h3><p>In Progress</p></div>
+      <div class="card success"><h3>{{ resolved }}</h3><p>Resolved</p></div>
+    </div>
+
+    <h3>Recent Complaints</h3>
+    <p><a href="{{ url_for('admin_controller.admin_complaints') }}" class="btn">Manage All Complaints</a></p>
+    <table class="mini">
+      <thead><tr><th>ID</th><th>Subject</th><th>User</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>
+        {% for c in recent %}
+        <tr>
+          <td><a href="{{ url_for('admin_controller.admin_complaint_detail', cid=c.complaint_id) }}">#{{ c.complaint_id }}</a></td>
+          <td>{{ c.subject }}</td>
+          <td>{{ c.user_name }}</td>
+          <td>{{ c.status | capitalize }}</td>
+          <td>{{ c.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    
+  </div>
+</body>
+</html>

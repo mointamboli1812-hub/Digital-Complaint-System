@@ -1,0 +1,146 @@
+/* ------------------------------
+   PAGE BACKGROUND
+------------------------------ */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef5ff;
+}
+
+/* ------------------------------
+   CONTAINER CARD
+------------------------------ */
+.container {
+    width: 85%;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ------------------------------
+   TITLE
+------------------------------ */
+h2 {
+    text-align: center;
+    color: #1b4db3;
+    margin-bottom: 35px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* ------------------------------
+   TABLE DESIGN
+------------------------------ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;         /* FIX TABLE ALIGNMENT */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Set fixed width for each column to align neatly */
+table th:nth-child(1),
+table td:nth-child(1) { width: 10%; }   /* Complaint ID */
+
+table th:nth-child(2),
+table td:nth-child(2) { width: 18%; }   /* Subject */
+
+table th:nth-child(3),
+table td:nth-child(3) { width: 30%; }   /* Description */
+
+table th:nth-child(4),
+table td:nth-child(4) { width: 15%; }   /* Category */
+
+table th:nth-child(5),
+table td:nth-child(5) { width: 12%; }   /* Status */
+
+table th:nth-child(6),
+table td:nth-child(6) { width: 15%; }   /* Date */
+
+
+/* ------------------------------
+   TABLE HEADER
+------------------------------ */
+table thead {
+    background: #1b4db3;
+    color: white;
+}
+
+table th {
+    padding: 14px;
+    font-size: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* ------------------------------
+   TABLE ROWS
+------------------------------ */
+table td {
+    padding: 12px 14px;
+    background: #f9fbff;
+    border-bottom: 1px solid #d9e4ff;
+    font-size: 14px;
+    color: #333;
+    word-wrap: break-word;
+}
+
+/* Hover effect */
+table tr:hover td {
+    background: #eef4ff;
+}
+
+/* ------------------------------
+   STATUS BADGES
+------------------------------ */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 13px;
+    text-align: center;
+    display: inline-block;
+}
+
+.pending {
+    background: #ffeb99;
+    color: #8a6d00;
+}
+
+.in-progress {
+    background: #dbe7ff;
+    color: #1b4db3;
+}
+
+.resolved {
+    background: #c8f7c5;
+    color: #1e721c;
+}
+
+.navbar {
+    background: #2a3f54;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 { margin: 0; color:white;}
+
+.back-btn {
+    color: white !important;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 14px;
+    border: 2px solid white;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.back-btn:hover { background: white;
+    color: #333; }

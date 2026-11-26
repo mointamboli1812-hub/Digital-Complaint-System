@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="form-container">
+    <h2>Register</h2>
+
+    <form id="registerForm" method="POST" onsubmit="return validateRegister()">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="name" id="reg_name" placeholder="Enter your name">
+            <small class="error" id="reg_name_error"></small>
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" name="email" id="reg_email" placeholder="Enter your email">
+            <small class="error" id="reg_email_error"></small>
+        </div>
+
+        <div class="input-group">
+            <label>Phone</label>
+            <input type="text" name="phone" id="reg_phone" placeholder="Enter phone number">
+            <small class="error" id="reg_phone_error"></small>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" id="reg_password" placeholder="Create a password">
+            <small class="error" id="reg_password_error"></small>
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+
+        <p class="switch-link">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+    </form>
+
+</div>
+
+{% endblock %}
+    

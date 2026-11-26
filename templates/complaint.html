@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Complaint</title>
+
+    <link rel="stylesheet" href="/static/css/complaint.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <h2><i class="fa-solid fa-city"></i> Digital Complaint System</h2>
+        <a href="/user/dashboard" class="back-btn"> Back</a>
+    </nav>
+    <div class="container">
+
+        <h2><i class="fa-solid fa-file-pen"></i> Submit Complaint</h2>
+
+        <form action="/complaint" method="POST" enctype="multipart/form-data">
+            <label>Subject</label>
+            <input type="text" name="subject" placeholder="Enter subject">
+            
+            <label>Category</label>
+            <select name="category">
+                <option value="">-- Select --</option>
+                <option value="Road Damage">Road Damage</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Garbage">Garbage</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the issue"></textarea>
+
+            <button type="submit">Submit Complaint</button>
+        </form>
+
+    </div>
+</body>
+</html>

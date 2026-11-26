@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h2><i class="fa-solid fa-city"></i> Digital Complaint System</h2>
+        <a href="/logout" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- WELCOME CARD -->
+        <div class="card welcome-card">
+            <h3><i class="fa-solid fa-user"></i> Welcome, {{ username }}</h3>
+            <p>Your Resident Dashboard</p>
+        </div>
+
+        <!-- ACTION CARDS -->
+        <div class="grid">
+            <a href="/complaint" class="action-card">
+                <i class="fa-solid fa-pen-to-square icon"></i>
+                <h3>Submit Complaint</h3>
+                <p>Lodge a new complaint or service request</p>
+            </a>
+
+            <a href="/my-complaints" class="action-card">
+                <i class="fa-solid fa-list icon"></i>
+                <h3>My Complaints</h3>
+                <p>View your submitted complaints</p>
+            </a>
+        </div>
+
+        <!-- COMPLAINT SUMMARY GRAPH -->
+        <div class="graph-card"
+             id="chart-data"
+             data-pending="{{ pending or 0 }}"
+             data-resolved="{{ resolved or 0 }}"
+             data-in-progress="{{in_progress or 0}}">
+            <h3><i class="fa-solid fa-chart-pie"></i> Complaint Summary</h3>
+            <canvas id="complaintChart"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+         window.onload = function() {
+           
+
+    const chartDiv = document.getElementById('chart-data');
+    const pendingComplaints = parseInt(chartDiv.dataset.pending);
+    const inprogressComplaints = parseInt(chartDiv.dataset.inProgress);
+
+    //console.log(inprogressComplaints);
+    const resolvedComplaints = parseInt(chartDiv.dataset.resolved);
+    console.log(pendingComplaints, resolvedComplaints, inprogressComplaints);
+    const ctx = document.getElementById('complaintChart').getContext('2d');
+    const complaintChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Pending', 'Resolved', 'In_progress'],
+            datasets: [{
+                data: [pendingComplaints, resolvedComplaints, inprogressComplaints],
+                backgroundColor: ['#ffc107', '#28a745', '#007bff' ],
+                borderColor: ['#fff', '#fff', '#fff'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                title: { display: true, text: 'Complaint Status Overview' }
+            }
+        }
+    });
+}
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Complaint #{{ complaint.complaint_id }}</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <nav class="navbar"><h2>Complaint Detail</h2><a href="{{ url_for('admin_controller.admin_complaints') }}">Back</a></nav>
+  <div class="container">
+    <h3>#{{ complaint.complaint_id }} - {{ complaint.subject }}</h3>
+    <p><b>User:</b> {{ user.name }} ({{ user.email }})</p>
+    <p><b>Category:</b> {{ complaint.category }}</p>
+    <p><b>Description:</b><br/> {{ complaint.description }}</p>
+    {% if complaint.image_path %}
+      <p><b>Attachment:</b><br/><img src="/{{ complaint.image_path }}" style="max-width:400px;border-radius:6px"/></p>
+    {% endif %}
+    <p><b>Current status:</b> {{ complaint.status }}</p>
+
+    <form method="post">
+      <label>Change Status</label>
+      <select name="status">
+        <option value="pending" {% if complaint.status=='pending' %}selected{% endif %}>Pending</option>
+        <option value="in_progress" {% if complaint.status=='in_progress' %}selected{% endif %}>In Progress</option>
+        <option value="resolved" {% if complaint.status=='resolved' %}selected{% endif %}>Resolved</option>
+      </select>
+
+      <label>Admin remarks (optional)</label>
+      <textarea name="admin_remarks">{{ complaint.admin_remarks or '' }}</textarea>
+
+      <button type="submit" class="btn">Update</button>
+    </form>
+  </div>
+</body>
+</html>

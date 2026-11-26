@@ -1,0 +1,80 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #2a3f54;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h2 { margin: 0; }
+
+.logout-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.logout-btn:hover { background: #c0392b; }
+
+/* CONTAINER */
+.container { padding: 40px; text-align: center; }
+
+/* WELCOME CARD */
+.welcome-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* ACTION CARDS */
+.grid { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+
+.action-card {
+    width: 280px;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.icon { font-size: 50px; margin-bottom: 15px; color: #2a3f54; }
+
+/* GRAPH CARD */
+.graph-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 20px;
+    text-align: center;
+}
+
+.graph-card canvas {
+    max-width: 400px;  /* Fixed width */
+    max-height: 300px; /* Fixed height */
+    width: 100% !important;  /* Responsive */
+    height: auto !important;
+    margin: 0 auto;
+    display: block;
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>All Complaints</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <nav class="navbar"><h2>All Complaints</h2><a href="/admin/dashboard">Back</a></nav>
+  <div class="container">
+    <form method="get" class="filter-row">
+      <input type="text" name="q" placeholder="search..." value="{{ q }}">
+      <select name="status">
+        <option value="">All status</option>
+        <option value="pending" {% if status=='pending' %}selected{% endif %}>Pending</option>
+        <option value="in_progress" {% if status=='in_progress' %}selected{% endif %}>In Progress</option>
+        <option value="resolved" {% if status=='resolved' %}selected{% endif %}>Resolved</option>
+      </select>
+      <button type="submit">Filter</button>
+    </form>
+
+    <table>
+      <thead><tr><th>ID</th><th>User</th><th>Subject</th><th>Category</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for c in complaints %}
+        <tr>
+          <td>#{{ c.complaint_id }}</td>
+          <td>{{ c.user_name }}</td>
+          <td>{{ c.subject }}</td>
+          <td>{{ c.category }}</td>
+          <td>{{ c.status | capitalize }}</td>
+          <td>{{ c.created_at }}</td>
+          <td><a href="{{ url_for('admin_controller.admin_complaint_detail', cid=c.complaint_id) }}" class="btn-sm">Open</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

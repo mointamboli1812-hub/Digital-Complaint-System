@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Complaints</title>
+    <link rel="stylesheet" href="/static/css/my_complaints.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2><i class="fa-solid fa-city"></i> Digital Complaint System</h2>
+        <a href="/user/dashboard" class="back-btn"> Back</a>
+    </nav>
+<div class="container">
+    <h2>My Complaints</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for c in complaints %}
+            <tr>
+                <td>{{ c.complaint_id }}</td>
+                <td>{{ c.subject }}</td>
+                <td>{{ c.category }}</td>
+                <td>
+                    {% if c.status == "pending" %}
+                        <span class="pending">Pending</span>
+                    {% elif c.status == "resolved" %}
+                        <span class="resolved">Resolved</span>
+                    {% else %}
+                        <span class="in-progress">In Progress</span>
+                    {% endif %}
+                </td>
+                <td>{{ c.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
